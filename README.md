@@ -169,11 +169,32 @@ See `docs/ER_DIAGRAM.png` (and `.svg`).
 - **Frontend (Vercel / Netlify):** root directory `frontend`, build `npm run build`, output `dist`. Set `VITE_API_URL=https://<backend-url>/api`. `vercel.json` already contains the rewrite needed for React Router.
 - Run `npm run seed:admin` once against the production database (e.g. from your own machine with the production `MONGO_URI`) to create the admin user.
 
+## Live Demo
+
+- **Frontend (Vercel):** https://habithub-six.vercel.app
+- **Frontend (Render):** https://habithub-frontend.onrender.com
+- **Backend API (Render):** https://habithub-backend-7v4d.onrender.com/api
+- **Postman collection:** `docs/HabitHub.postman_collection.json`
+- **ER diagram:** `docs/ER_DIAGRAM.png`
+
+> Backend free tier par hai, isliye inactivity ke baad pehli request 30-60 second le sakti hai.
+
+## Screenshots
+
+### Title / Login
+![Title](docs/screenshots/02-title.png.png)
+
+### Dashboard
+![Dashboard](docs/screenshots/03-dashboard.png.png)
+![Dashboard 2](docs/screenshots/04-dashboard.png.png)
+
+### Admin Panel
+![Admin](docs/screenshots/06-admin.png.png)
+
 ## Deliverables checklist
 
 - [x] GitHub repository with README (setup, environment variables, API documentation)
-- [x] Postman collection – `docs/HabitHub.postman_collection.json`
-- [x] Database schema / ER diagram – `docs/ER_DIAGRAM.png`
-- [ ] Deployed frontend and backend links (or a recorded demo): _add links here_
-  - Frontend: `https://...`
-  - Backend: `https://...`
+- [x] Postman collection
+- [x] Database schema / ER diagram
+- [x] Deployed frontend and backend links
+- [x] Screenshots
