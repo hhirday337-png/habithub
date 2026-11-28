@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <text x="500" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2430">HabitHub - ER Diagram (MongoDB collections)</text>
+
+  <!-- User -->
+  <rect x="30" y="70" width="270" height="260" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <rect x="30" y="70" width="270" height="36" rx="8" fill="#4f46e5"/>
+  <text x="165" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">User</text>
+  <g font-size="13" fill="#1f2430">
+    <text x="46" y="132">_id : ObjectId  (PK)</text>
+    <text x="46" y="158">name : String  (required, 2-50)</text>
+    <text x="46" y="184">email : String  (required, UNIQUE)</text>
+    <text x="46" y="210">password : String  (bcrypt hash)</text>
+    <text x="46" y="236">role : "user" | "admin"</text>
+    <text x="46" y="262">refreshTokenHash : String</text>
+    <text x="46" y="288">createdAt, updatedAt : Date</text>
+  </g>
+
+  <!-- Habit -->
+  <rect x="365" y="70" width="270" height="260" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="365" y="70" width="270" height="36" rx="8" fill="#16a34a"/>
+  <text x="500" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">Habit</text>
+  <g font-size="13" fill="#1f2430">
+    <text x="381" y="132">_id : ObjectId  (PK)</text>
+    <text x="381" y="158">user : ObjectId  (FK -> User)</text>
+    <text x="381" y="184">title : String  (required, 2-80)</text>
+    <text x="381" y="210">description : String</text>
+    <text x="381" y="236">frequency : "daily" | "weekly"</text>
+    <text x="381" y="262">target : Number  (1-7 days/week)</text>
+    <text x="381" y="288">isActive : Boolean</text>
+    <text x="381" y="314">createdAt, updatedAt : Date</text>
+  </g>
+
+  <!-- CheckIn -->
+  <rect x="700" y="70" width="270" height="260" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <rect x="700" y="70" width="270" height="36" rx="8" fill="#ea580c"/>
+  <text x="835" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">CheckIn</text>
+  <g font-size="13" fill="#1f2430">
+    <text x="716" y="132">_id : ObjectId  (PK)</text>
+    <text x="716" y="158">habit : ObjectId  (FK -> Habit)</text>
+    <text x="716" y="184">user : ObjectId  (FK -> User)</text>
+    <text x="716" y="210">date : Date  (sirf din, UTC midnight)</text>
+    <text x="716" y="236">createdAt, updatedAt : Date</text>
+  </g>
+
+  <!-- Relations -->
+  <line x1="300" y1="200" x2="365" y2="200" stroke="#1f2430" stroke-width="2"/>
+  <text x="332" y="190" text-anchor="middle" font-size="12" fill="#1f2430">1</text>
+  <text x="352" y="218" text-anchor="middle" font-size="12" fill="#1f2430">N</text>
+  <text x="332" y="240" text-anchor="middle" font-size="11" fill="#6b7280">owns</text>
+
+  <line x1="635" y1="200" x2="700" y2="200" stroke="#1f2430" stroke-width="2"/>
+  <text x="667" y="190" text-anchor="middle" font-size="12" fill="#1f2430">1</text>
+  <text x="687" y="218" text-anchor="middle" font-size="12" fill="#1f2430">N</text>
+  <text x="667" y="240" text-anchor="middle" font-size="11" fill="#6b7280">has</text>
+
+  <!-- User -> CheckIn (curved over the top) -->
+  <path d="M 165 330 L 165 370 L 835 370 L 835 330" fill="none" stroke="#1f2430" stroke-width="2"/>
+  <text x="178" y="352" font-size="12" fill="#1f2430">1</text>
+  <text x="845" y="352" font-size="12" fill="#1f2430">N</text>
+  <text x="500" y="364" text-anchor="middle" font-size="11" fill="#6b7280">makes (check-ins)</text>
+
+  <!-- Indexes -->
+  <rect x="30" y="400" width="940" height="100" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="46" y="424" font-size="14" font-weight="bold" fill="#1f2430">Indexes</text>
+  <g font-size="13" fill="#1f2430">
+    <text x="46" y="448">User:      { email: 1 } UNIQUE</text>
+    <text x="46" y="468">Habit:     { user: 1, createdAt: -1 }</text>
+    <text x="46" y="488">CheckIn:  { habit: 1, date: 1 } UNIQUE  (duplicate check-in roakta hai)   |   { user: 1, date: -1 }  (reports ke liye)</text>
+  </g>
+</svg>
